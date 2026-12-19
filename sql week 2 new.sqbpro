@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="sql.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1481"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Customers" custom_title="0" dock_id="5" table="4,9:mainCustomers"/><dock_state state="000000ff00000000fd0000000100000002000004f40000021efc0100000005fb000000160064006f0063006b00420072006f00770073006500310100000000000004f40000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500330100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500340100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500350100000000ffffffff0000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">CREATE TABLE customer (
+    CustomerID TEXT PRIMARY KEY,
+    CustomerName TEXT,
+    City TEXT,
+    Phone TEXT
+);
+
+CREATE TABLE Products (
+    ProductID INTEGER PRIMARY KEY,
+    ProductName TEXT NOT NULL,
+    Category TEXT,
+    UnitPrice REAL,
+    StockQuantity INTEGER
+);
+
+CREATE TABLE Sales (
+    SaleID INTEGER PRIMARY KEY,
+    CustomerID INTEGER,
+    SaleDate TEXT,
+    PaymentMode TEXT,
+    FOREIGN KEY (CustomerID)
+    REFERENCES customer(customerID)
+);
+
+CREATE TABLE SaleDetails (
+    SaleDetailID INTEGER PRIMARY KEY,
+    SaleID INTEGER,
+    ProductID INTEGER,
+    Quantity INTEGER,
+    UnitPrice REAL,
+    FOREIGN KEY (SaleID)
+    REFERENCES Sales(SaleID),
+    FOREIGN KEY (ProductID)
+    REFERENCES Products(ProductID)
+);
+
+INSERT INTO customer
+(CustomerID, CustomerName, City, Phone)
+VALUES
+(1, 'Arun', 'Chennai', '9876500001'),
+(2, 'Priya', 'Coimbatore', '9876500002'),
+(3, 'Karthik', 'Madurai', '9876500003'),
+(4, 'Divya', 'Trichy', '9876500004'),
+(5, 'Suresh', 'Salem', '9876500005'),
+(6, 'Meena', 'Chennai', '9876500006'),
+(7, 'Rahul', 'Erode', '9876500007'),
+(8, 'Kavitha', 'Tirunelveli', '9876500008'),
+(9, 'Vijay', 'Vellore', '9876500009'),
+(10, 'Anitha', 'Thanjavur', '9876500010');
+
+INSERT INTO Products
+(ProductID, ProductName, Category, UnitPrice, StockQuantity)
+VALUES
+(101, 'Rice 5kg', 'Grocery', 350.00, 50),
+(102, 'Sugar 1kg', 'Grocery', 45.00, 100),
+(103, 'Cooking Oil 1L', 'Grocery', 150.00, 40),
+(104, 'Bath Soap', 'Personal Care', 40.00, 80),
+(105, 'Shampoo 180ml', 'Personal Care', 120.00, 35),
+(106, 'Toothpaste', 'Personal Care', 95.00, 60),
+(107, 'Detergent Powder', 'Household', 110.00, 45),
+(108, 'Floor Cleaner', 'Household', 90.00, 30),
+(109, 'Biscuits', 'Snacks', 25.00, 120),
+(110, 'Coffee Powder', 'Beverages', 180.00, 25);
+
+INSERT INTO Sales
+(SaleID, CustomerID, SaleDate, PaymentMode)
+VALUES
+(1001, 1, '2026-12-01', 'UPI'),
+(1002, 2, '2026-12-01', 'Cash'),
+(1003, 3, '2026-12-02', 'Credit Card'),
+(1004, 4, '2026-12-02', 'UPI'),
+(1005, 5, '2026-12-03', 'Debit Card'),
+(1006, 6, '2026-12-04', 'UPI'),
+(1007, 7, '2026-12-04', 'Cash'),
+(1008, 8, '2026-12-05', 'Credit Card'),
+(1009, 9, '2026-12-05', 'UPI'),
+(1010, 10, '2026-12-06', 'Cash');
+
+INSERT INTO SaleDetails
+(SaleDetailID, SaleID, ProductID, Quantity, UnitPrice)
+VALUES
+(1, 1001, 101, 1, 350.00),
+(2, 1002, 104, 3, 40.00),
+(3, 1003, 103, 2, 150.00),
+(4, 1004, 105, 1, 120.00),
+(5, 1005, 107, 2, 110.00),
+(6, 1006, 106, 2, 95.00),
+(7, 1007, 109, 5, 25.00),
+(8, 1008, 110, 1, 180.00),
+(9, 1009, 108, 2, 90.00),
+(10, 1010, 110, 3, 180.00);
+
+SELECT * FROM customer;
+
+SELECT * FROM Products;
+
+SELECT * FROM Sales;
+
+SELECT * FROM SaleDetails;
+
+SELECT CustomerName, City
+FROM Customer;
+
+SELECT *
+FROM Products
+WHERE UnitPrice &gt; 150;
+
+SELECT *
+FROM Products
+WHERE Category = 'Grocery'
+AND UnitPrice &lt; 300;
+
+SELECT SUM(UnitPrice * Quantity) AS TotalSales
+FROM SaleDetails;
+
+SELECT Category
+FROM Products
+GROUP BY Category;
+
+SELECT MIN(Quantity) AS MinimumQuantity
+FROM SaleDetails;
+
+SELECT AVG(UnitPrice) AS AveragePrice
+FROM SaleDetails;
+
+SELECT ProductName, UnitPrice
+FROM Products
+ORDER BY UnitPrice ASC;
+
+SELECT *
+FROM Products
+WHERE StockQuantity &lt; 60;
+
+SELECT City, COUNT(*) AS TotalCustomers
+FROM Customer
+GROUP BY City;
+
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
